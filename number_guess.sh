@@ -39,5 +39,3 @@ else
   GUESS_FUNC 0
 fi
 
-echo "Random number: $NUMBER"
-
