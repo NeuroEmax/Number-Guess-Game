@@ -1,5 +1,5 @@
 #!/bin/bash
-PSQL="psql -U freecodecamp -d number_guess_game -t -A -c"
+PSQL="psql -U freecodecamp -d number_guess -t -A -c"
 
 GUESS_FUNC() {
   read GUESS
