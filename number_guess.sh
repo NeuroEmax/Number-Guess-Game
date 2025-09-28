@@ -5,6 +5,7 @@ GUESS_FUNC() {
   NUMBER_OF_GUESSES=$1
   read GUESS
   if [[ $GUESS -eq $NUMBER ]]; then
+    ( $PSQL "INSERT INTO games(user_id, guess_count) VALUES($USER_ID, $NUMBER_OF_GUESSES)" )
     echo "You guessed it in $NUMBER_OF_GUESSES tries. The secret number was $NUMBER. Nice job!"
   else
     if [[ $GUESS -lt $NUMBER ]]; then
