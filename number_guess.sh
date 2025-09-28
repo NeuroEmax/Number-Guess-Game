@@ -26,7 +26,7 @@ if [[ ${#USERNAME} -gt 22 ]]; then
   echo "Your Username should be less than 22 characters."
 else
   USER_ID=$($PSQL "SELECT user_id FROM users WHERE username ILIKE '$USERNAME'")
-  if [[ -z $USERNAME ]]; then
+  if [[ -z $USER_ID ]]; then
     echo "Welcome, $USERNAME! It looks like this is your first time here."
     INSERT="$($PSQL "INSERT INTO users(username) VALUES('$USERNAME')")"
     USER_ID=$($PSQL "SELECT user_id FROM users WHERE username ILIKE '$USERNAME'")
