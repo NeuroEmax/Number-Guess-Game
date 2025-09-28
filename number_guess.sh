@@ -1,6 +1,23 @@
 #!/bin/bash
 PSQL="psql -U freecodecamp -d number_guess_game -t -A -c"
 
+GUESS_FUNC() {
+  NUMBER_OF_GUESSES=$1
+  read GUESS
+  if [[ $GUESS -eq $NUMBER ]]; then
+    echo "You guessed it in $NUMBER_OF_GUESSES tries. The secret number was $NUMBER. Nice job!"
+  else
+    if [[ $GUESS -lt $NUMBER ]]; then
+      echo "It's higher than that, guess again:"
+      NUMBER_OF_GUESSES=$(( $NUMBER_OF_GUESSES + 1 ))
+      GUESS_FUNC $NUMBER_OF_GUESSES
+    else
+      echo "It's lower than that, guess again:"
+      NUMBER_OF_GUESSES=$(( $NUMBER_OF_GUESSES + 1 ))
+      GUESS_FUNC $NUMBER_OF_GUESSES
+    fi
+  fi
+}
 
 echo "Enter your username:"
 #read USERNAME
